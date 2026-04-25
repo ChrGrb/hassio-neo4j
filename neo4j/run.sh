@@ -7,6 +7,7 @@ NEO4J_PASSWORD=$(jq --raw-output '.neo4j_password' "${OPTIONS}")
 HEAP_INITIAL=$(jq --raw-output '.memory_heap_initial_size' "${OPTIONS}")
 HEAP_MAX=$(jq --raw-output '.memory_heap_max_size' "${OPTIONS}")
 PAGECACHE=$(jq --raw-output '.memory_pagecache_size' "${OPTIONS}")
+PLUGINS=$(jq --compact-output '.neo4j_plugins' "${OPTIONS}")
 
 DATA_DIR=/data/neo4j
 
@@ -32,6 +33,8 @@ export NEO4J_server_directories_data="${DATA_DIR}/data"
 export NEO4J_server_directories_logs="${DATA_DIR}/logs"
 export NEO4J_server_directories_import="${DATA_DIR}/import"
 export NEO4J_server_directories_plugins="${DATA_DIR}/plugins"
+
+export NEO4J_PLUGINS="${PLUGINS}"
 
 echo "[INFO] Starting Neo4j..."
 exec /startup/docker-entrypoint.sh neo4j

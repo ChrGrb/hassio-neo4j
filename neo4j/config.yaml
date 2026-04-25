@@ -20,8 +20,11 @@ options:
   memory_heap_initial_size: "512m"
   memory_heap_max_size: "1g"
   memory_pagecache_size: "512m"
+  neo4j_plugins: []
 schema:
   neo4j_password: str
   memory_heap_initial_size: str
   memory_heap_max_size: str
   memory_pagecache_size: str
+  neo4j_plugins:
+    - str

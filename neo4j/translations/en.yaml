@@ -11,3 +11,6 @@ configuration:
   memory_pagecache_size:
     name: "Page Cache Size"
     description: "Neo4j page cache size for graph data (e.g. 512m, 1g)."
+  neo4j_plugins:
+    name: "Plugins"
+    description: "List of Neo4j plugins to install on startup (e.g. apoc, bloom, graph-data-science)."
