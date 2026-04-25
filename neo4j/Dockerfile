@@ -1,4 +1,4 @@
-FROM neo4j:5.26.0
+FROM neo4j:2026.04.0
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 

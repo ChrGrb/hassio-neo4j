@@ -1,5 +1,5 @@
 name: "Neo4j"
-version: "5.26.0"
+version: "2026.04.0"
 slug: "neo4j"
 description: "Neo4j graph database"
 url: "https://github.com/christophgruber/hassio-neo4j"
