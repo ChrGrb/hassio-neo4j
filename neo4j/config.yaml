@@ -1,0 +1,27 @@
+name: "Neo4j"
+version: "5.26.0"
+slug: "neo4j"
+description: "Neo4j graph database"
+url: "https://github.com/christophgruber/hassio-neo4j"
+arch:
+  - amd64
+  - aarch64
+init: false
+ports:
+  7474/tcp: 7474
+  7687/tcp: 7687
+ports_description:
+  7474/tcp: "Neo4j HTTP Browser"
+  7687/tcp: "Neo4j Bolt Protocol"
+map:
+  - data:rw
+options:
+  neo4j_password: "homeassistant"
+  memory_heap_initial_size: "512m"
+  memory_heap_max_size: "1g"
+  memory_pagecache_size: "512m"
+schema:
+  neo4j_password: str
+  memory_heap_initial_size: str
+  memory_heap_max_size: str
+  memory_pagecache_size: str

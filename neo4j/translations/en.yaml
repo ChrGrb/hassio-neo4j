@@ -1,0 +1,13 @@
+configuration:
+  neo4j_password:
+    name: "Neo4j Password"
+    description: "Password for the 'neo4j' user. Only applied on first start — use the Neo4j browser to change it afterwards."
+  memory_heap_initial_size:
+    name: "Heap Initial Size"
+    description: "Initial JVM heap size (e.g. 512m, 1g)."
+  memory_heap_max_size:
+    name: "Heap Max Size"
+    description: "Maximum JVM heap size (e.g. 1g, 2g)."
+  memory_pagecache_size:
+    name: "Page Cache Size"
+    description: "Neo4j page cache size for graph data (e.g. 512m, 1g)."

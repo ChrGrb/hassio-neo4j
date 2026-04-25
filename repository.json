@@ -1,0 +1,5 @@
+{
+  "name": "Neo4j Add-on Repository",
+  "url": "https://github.com/christophgruber/hassio-neo4j",
+  "maintainer": "Christoph Gruber <christoph.gruber2000@gmail.com>"
+}
