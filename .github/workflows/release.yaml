@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute new version
+        id: version
+        run: |
+          docker_ver=$(grep '^FROM neo4j:' neo4j/Dockerfile | sed 's/FROM neo4j://')
+          current=$(grep '^version:' neo4j/config.yaml | tr -d '"' | awk '{print $2}')
+          current_base=${current%.*}
+
+          if [[ "${current_base}" == "${docker_ver}" ]]; then
+            # Neo4j version unchanged — increment patch
+            patch=${current##*.}
+            new="${current_base}.$((patch + 1))"
+          else
+            # Neo4j version changed — reset patch to 0
+            new="${docker_ver}.0"
+          fi
+
+          echo "current=${current}" >> "$GITHUB_OUTPUT"
+          echo "new=${new}" >> "$GITHUB_OUTPUT"
+
+      - name: Build release notes
+        run: |
+          last_tag=$(git tag --sort=-version:refname | head -1)
+          if [[ -n "${last_tag}" ]]; then
+            commits=$(git log "${last_tag}..HEAD" --pretty=format:"- %s" --no-merges)
+          else
+            commits=$(git log --pretty=format:"- %s" --no-merges)
+          fi
+          if [[ -z "${commits}" ]]; then
+            commits="- No changes recorded"
+          fi
+          printf '%s\n' "${commits}" > /tmp/release_notes.md
+
+      - name: Update config.yaml
+        run: |
+          new="${{ steps.version.outputs.new }}"
+          sed -i "s/^version: .*/version: \"${new}\"/" neo4j/config.yaml
+
+      - name: Update CHANGELOG.md
+        run: |
+          new="${{ steps.version.outputs.new }}"
+          {
+            head -1 neo4j/CHANGELOG.md
+            printf '\n## %s\n\n' "${new}"
+            cat /tmp/release_notes.md
+            printf '\n'
+            tail -n +2 neo4j/CHANGELOG.md
+          } > /tmp/changelog_new.md
+          mv /tmp/changelog_new.md neo4j/CHANGELOG.md
+
+      - name: Commit, tag and push
+        run: |
+          new="${{ steps.version.outputs.new }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add neo4j/config.yaml neo4j/CHANGELOG.md
+          git commit -m "chore: release ${new}"
+          git tag "${new}"
+          git push origin HEAD "refs/tags/${new}"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.new }}
+          name: ${{ steps.version.outputs.new }}
+          body_path: /tmp/release_notes.md
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
