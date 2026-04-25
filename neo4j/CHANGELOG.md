@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.04.0.0
+
+- add workflow to create new release
+- add ingress support
+- add plugins to configuration
+- add basic docs
+- add changelog
+
+
 ## 2026.04.0
 
 - Updated Neo4j to 2026.04.0
